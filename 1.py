@@ -7,4 +7,4 @@ class Solution:
 
             if value in map:
                 return [map.get(value), i]
-            map[]
+            map[num] = i
