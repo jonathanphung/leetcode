@@ -1,7 +1,6 @@
 class Solution:
     def missingNumber(self, nums: List[int]) -> int:
-        res = len(nums)
-
-        for i, num in enumerate(nums):
-            res += i - num
+        res = 0
+        for k in range(len(nums)):
+            res += k + 1 - nums[k]
         return res
