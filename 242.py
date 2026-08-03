@@ -1,18 +1,18 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
+        
+        map = [0] * 26
+
         if len(s) != len(t):
             return False
 
+        for c in s:
+            map[ord(c) - ord('a')] += 1
 
-        map = [0] * 26
+        for c in t:
+            map[ord(c) - ord('a')] -= 1
 
-        for k in range(len(s)):
-            map[ord(s[k]) - ord('a')] += 1
-            map[ord(t[k]) - ord('a')] -= 1
-
-        for count in map:
-            if count != 0:
+        for value in map:
+            if value != 0:
                 return False
-
         return True
-

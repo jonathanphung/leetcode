@@ -1,9 +1,8 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        
-        anagrams : dict[str, list[str]] = {}
+        ans = defaultdict(list)
 
         for s in strs:
             sortedS = ''.join(sorted(s))
-            anagrams.setdefault(sortedS,[]).append(s)
-        return list(anagrams.values())
+            ans[sortedS].append(s)
+        return list(ans.values())
