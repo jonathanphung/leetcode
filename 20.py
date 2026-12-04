@@ -1,13 +1,14 @@
 class Solution:
-    def isValid(self, s: str) -> bool:
-        d = {")" : "(", "]" : "[", "}" : "{"}
+    def maxArea(self, height: List[int]) -> int:
+        l = 0
+        r = len(height) - 1
 
-        stack = []
+        maxArea = 0
+        while l < r:
+            maxArea = max(maxArea, (r - l) * min(height[r], height[l]))
+            if height[l] <= height[r]:
+                l += 1
+            else: 
+                r -= 1
+        return maxArea
 
-        for c in s:
-            if stack and stack[-1] == d.get(c):
-                stack.pop()
-            else:
-                stack.append(c)
-
-        return not stack
